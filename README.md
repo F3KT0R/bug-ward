@@ -1,6 +1,6 @@
-# Gépkórház
+# Bug Ward
 
-A learning game in Hungarian for someone who has never programmed. Broken machines lie in a hospital. Their illness is a bug, the X-ray film is the code, and the player is the one who heals them.
+A learning game for someone who has never programmed. The first edition is in Hungarian, where the game is called "Gépkórház". Broken machines lie in a hospital. Their illness is a bug, the X-ray film is the code, and the player is the one who heals them.
 
 It follows the chapters of the second course book ("Az első programod"). One floor is one chapter.
 
