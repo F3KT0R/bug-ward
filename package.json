@@ -1,0 +1,14 @@
+{
+  "name": "gepkorhaz",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test test/*.test.js",
+    "e2e": "node --test --test-timeout=60000 test/e2e/*.e2e.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

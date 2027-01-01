@@ -1,0 +1,177 @@
+export default {
+  id: 'ortopedia',
+  name: 'Ortopédia',
+  topic: 'HTML: a csontváz',
+  chapter: 3,
+  intro: 'Itt csontokat illesztünk. A HTML az oldal váza: megmondja, mi a cím, mi a szöveg, mi a lista.',
+  job: {
+    text: 'Rendes vázat adsz egy oldalnak, és észreveszed a le nem zárt elemet. Tartalomfeltöltésnél és tesztelésnél ez mindennapos.',
+    say: 'A csontoknál is megtanultam, melyik mihez kapcsolódik. A HTML-ben ugyanezt nézem: mi van min belül.',
+  },
+  patients: [
+    {
+      id: 'tilda', name: 'Tilda', what: 'tévé', kind: 'tv',
+      complaint: 'Elkezdtek egy bekezdést, és sosem fejezték be. Azóta minden egyetlen végtelen mondat.',
+      cured: 'Nyitó, szöveg, záró. Végre vége van az adásnak.',
+      card: {
+        term: 'HTML-elem', en: 'element, tag', de: 'das Element, das Tag',
+        text: 'Nyitó címke, tartalom, záró címke perjellel. A kettő együtt a tartalommal egy elem.',
+        code: '<p>Szia!</p>',
+      },
+      steps: [
+        { t: 'info', say: 'A HTML **címkékből** (tag, ejtsd: teg) áll. `<p>` nyit egy bekezdést (paragraph), `</p>` lezárja. A záróban **perjel** van. Maguk a címkék nem látszanak az oldalon.', code: '<p>Jó reggelt!</p>', lang: 'html' },
+        {
+          t: 'fill', say: 'Zárd le Tilda bekezdését!', lang: 'html',
+          code: '<p>Kezdődik a műsor.[[</p>]]', extra: ['<p>', '<\\p>'],
+          hint: 'A záró címkében perjel van, és jobbra dől: /',
+          why: 'A `</p>` mondja meg, hol a bekezdés vége. A `<p>` perjel nélkül újat nyitna.',
+        },
+        {
+          t: 'pick', say: 'Mit látsz a böngészőben ettől a sortól?', lang: 'html',
+          code: '<p>Mese este</p>',
+          ok: 'Mese este',
+          bad: [
+            ['<p>Mese este</p>', 'A szerkesztőben ezt látod. A böngésző a címkéket utasításnak veszi, és nem írja ki.'],
+            ['p Mese este p', 'A `p` is a címke része, a kacsacsőrökkel együtt eltűnik.'],
+          ],
+          hint: 'A címke a gépnek szól, a közte lévő szöveg az olvasónak.',
+          why: 'Címke a gépnek, tartalom az embernek.',
+        },
+        {
+          t: 'tap', say: 'Az egyik sorban elromlott a záró címke. Bökj rá!', lang: 'html',
+          code: '<p>Hírek</p>\n<p>Időjárás<p>\n<p>Sport</p>',
+          bug: [1], fix: '<p>Hírek</p>\n<p>Időjárás</p>\n<p>Sport</p>',
+          hint: 'Nézd meg a sorok végét: melyikből hiányzik a perjel?',
+          why: 'A böngésző nem szól hibát, csak találgat. Ezért neked kell észrevenned.',
+        },
+        {
+          t: 'type', say: 'Írj egy teljes bekezdést ezzel a szöveggel: `Jó éjszakát!`', lang: 'html',
+          start: '', sample: '<p>Jó éjszakát!</p>',
+          must: [['<p>', 'Hiányzik a nyitó címke: <p>'], ['</p>', 'Hiányzik a záró címke, perjellel: </p>'], ['<p>\\s*Jó éjszakát!\\s*</p>', 'A két címke között pontosan ez legyen: Jó éjszakát!']],
+          hint: 'Nyitó, szöveg, záró.',
+          why: 'Ez már valódi HTML. Ha fájlba mented, a böngésző megjeleníti.',
+        },
+      ],
+    },
+    {
+      id: 'moni', name: 'Móni', what: 'kijelző', kind: 'monitor',
+      complaint: 'Rajtam minden egyforma méretű. Senki sem tudja, mi a főcím és mi az apró betű.',
+      cured: 'Egy főcím, alatta alcímek, alattuk szöveg. Átlátható, mint egy jó lázlap.',
+      card: {
+        term: 'címsor', en: 'heading', de: 'die Überschrift',
+        text: 'h1 az oldal főcíme, h2 egy szakasz alcíme, p a sima szöveg. A szám a rangot jelzi, nem a díszítést.',
+        code: '<h1>Receptek</h1>\n<h2>Levesek</h2>',
+      },
+      steps: [
+        { t: 'info', say: 'A `<h1>` az oldal **főcíme** (heading, ejtsd: heding), a `<h2>` egy **alcím** alatta, a `<p>` a sima szöveg. Minél kisebb a szám, annál magasabb a rang.' },
+        {
+          t: 'fill', say: 'Az oldal főcíme a Gyümölcsök, alatta egy alcím: Alma.', lang: 'html',
+          code: '<[[h1]]>Gyümölcsök</h1>\n<[[h2]]>Alma</h2>', extra: ['p', 'title'],
+          hint: 'A nyitó és a záró címke neve egyezzen. Nézd meg a sor végét.',
+          why: 'Főcím egy, alcím lehet több. Mint egy könyvcím és a fejezetei.',
+        },
+        {
+          t: 'order', say: 'Állítsd össze: főcím, majd a levesek szakasza, utána a sütiké. Mindegyik alcím alatt a saját szövege.', lang: 'html',
+          lines: ['<h1>Receptek</h1>', '<h2>Levesek</h2>', '<p>Húsleves, gyümölcsleves.</p>', '<h2>Sütik</h2>', '<p>Pite, keksz.</p>'],
+          extra: ['<h1>Sütik</h1>'],
+          hint: 'A Sütik egy szakasz, nem az egész oldal címe.',
+          why: 'A címsorok tartalomjegyzéket alkotnak. A képernyőolvasó is ez alapján ugrál az oldalon.',
+        },
+        {
+          t: 'pick', say: 'Egy sima mondatot szeretnél nagy betűkkel. Miért rossz ötlet `<h1>`-be tenni?',
+          ok: 'Mert a h1 azt jelenti: főcím. A méretet a CSS adja.',
+          bad: [
+            ['Mert a h1-be csak egy szó fér', 'Akármilyen hosszú lehet. A gond az, amit a címke jelent.'],
+            ['Nem rossz: a h1 a nagy betű címkéje', 'Nagynak látszik, ezért csábító. De a HTML a jelentést írja le, nem a külsőt.'],
+          ],
+          hint: 'A HTML azt mondja meg, **mi** az adott dolog, nem azt, hogy milyen.',
+          why: 'A HTML a váz, a CSS a külső. A Bőrgyógyászaton megkapod a méretet is.',
+        },
+        {
+          t: 'tap', say: 'Az egyik sorban nem egyezik a nyitó és a záró címke. Bökj rá!', lang: 'html',
+          code: '<h1>Kert</h1>\n<h2>Virágok</h1>\n<p>Tulipán és nárcisz.</p>',
+          bug: [1], fix: '<h1>Kert</h1>\n<h2>Virágok</h2>\n<p>Tulipán és nárcisz.</p>',
+          hint: 'Soronként hasonlítsd össze az elejét és a végét.',
+          why: 'Amit `<h2>` nyit, azt `</h2>` zárja.',
+        },
+      ],
+    },
+    {
+      id: 'frigyes', name: 'Frigyes', what: 'hűtő', kind: 'fridge',
+      complaint: 'A bevásárlólistám egyetlen sor lett: tejkenyértojásvaj. Ezt így nem lehet megvenni.',
+      cured: 'Minden tétel külön sor, ponttal az elején. A vaj is megkerült.',
+      card: {
+        term: 'lista', en: 'unordered list, list item', de: 'die Liste',
+        text: 'Az ul maga a lista, a li egy tétele. A li az ul-on belül van. Amit utoljára nyitottál, azt zárd először.',
+        code: '<ul>\n  <li>Tej</li>\n</ul>',
+      },
+      steps: [
+        { t: 'info', say: '`<ul>` egy pontozott **lista** (unordered list), `<li>` egy **tétel** benne (list item). A tételek a listán **belül** vannak: ez az egymásba ágyazás. A beljebb írás csak neked segít.', code: '<ul>\n  <li>Tej</li>\n  <li>Vaj</li>\n</ul>', lang: 'html' },
+        {
+          t: 'fill', say: 'Egészítsd ki a listát! Két tétel van benne.', lang: 'html',
+          code: '<[[ul]]>\n  <li>Tej</li>\n  <[[li]]>Tojás</li>\n</ul>', extra: ['p', 'list'],
+          hint: 'Az első hézagba a lista, a másodikba a tétel címkéje kell.',
+          why: 'Egy `ul`, benne annyi `li`, ahány tétel.',
+        },
+        {
+          t: 'order', say: 'Rakd össze a listát: először kenyér, utána alma.', lang: 'html',
+          lines: ['<ul>', '<li>Kenyér</li>', '<li>Alma</li>', '</ul>'],
+          extra: ['<ul>Körte</ul>'],
+          hint: 'A lista nyitója legfelül, a zárója legalul. A tételek közöttük.',
+          why: 'Mint egy doboz: kinyitod, belerakod a dolgokat, lecsukod.',
+        },
+        {
+          t: 'pick', say: 'Ezt nyitottad: `<ul>`, aztán `<li>`. Milyen sorrendben zárod le?',
+          ok: 'Előbb </li>, aztán </ul>',
+          bad: [
+            ['Előbb </ul>, aztán </li>', 'Ugyanaz a sorrend, mint nyitáskor, logikusnak tűnik. De így a tétel kilóg a listából.'],
+            ['Mindegy, csak mindkettő meglegyen', 'A böngésző megpróbálja kitalálni, mit akartál, és nem mindig találja el.'],
+          ],
+          hint: 'Ha két dobozt egymásba teszel, melyiket csukod le először?',
+          why: 'Amit utoljára nyitottál, azt zárod először. Fordított sorrend, mint a kesztyű és a köpeny levételénél.',
+        },
+        {
+          t: 'tap', say: 'Két záró címke fel van cserélve. Bökj a két rossz sorra!', lang: 'html',
+          code: '<ul>\n  <li>Sajt\n</ul>\n</li>',
+          bug: [2, 3], fix: '<ul>\n  <li>Sajt\n  </li>\n</ul>',
+          hint: 'Először a belső elemet kell lezárni.',
+          why: 'Előbb a `</li>`, aztán a `</ul>`: belülről kifelé.',
+        },
+      ],
+    },
+    {
+      id: 'mici', name: 'Mici', what: 'mobil', kind: 'mobile',
+      complaint: 'Rákoppintanak a „Receptek” szóra, és semmi. Nem mondták meg, hová vigyem őket.',
+      cured: 'href megvan, idézőjel bezárva. Már viszem is őket a levesekhez.',
+      card: {
+        term: 'attribútum', en: 'attribute', de: 'das Attribut',
+        text: 'Plusz adat a nyitó címkében: név, egyenlőségjel, érték idézőjelben. href: hová visz. src: melyik kép. alt: mi van a képen.',
+        code: '<a href="leves.html">Leves</a>',
+      },
+      steps: [
+        { t: 'info', say: 'Az **attribútum** plusz adat a nyitó címkében. Az `<a>` egy link, a `href` (ejtsd: éjcs-ref) mondja meg, hová visz. Alakja: név, `=`, érték **idézőjelben**.', code: '<a href="leves.html">Leves</a>', lang: 'html' },
+        {
+          t: 'fill', say: 'A „Rólunk” szó vigyen a `rolunk.html` oldalra.', lang: 'html',
+          code: '<a [[href]]="[[rolunk.html]]">Rólunk</a>', extra: ['src', 'Rólunk'],
+          hint: 'Előbb az attribútum neve, aztán a fájl neve. Fájlnévben nincs ékezet.',
+          why: 'A két címke között az áll, amit olvasol. A `href`-ben az, ahová jutsz.',
+        },
+        { t: 'info', say: 'A kép címkéje `<img>` (image, vagyis kép), és **nincs záró párja**. Az `src` a forrás (source): melyik fájl. Az `alt` (alternative) leírja a képet annak, aki nem látja.', code: '<img src="cica.jpg" alt="Alvó cica">', lang: 'html' },
+        {
+          t: 'tap', say: 'A kép nem jelenik meg. Melyik sorban hiányzik valami? Bökj rá!', lang: 'html',
+          code: '<h1>A cicám</h1>\n<img src="cica.jpg alt="Alvó cica">\n<p>Egész nap alszik.</p>',
+          bug: [1], fix: '<h1>A cicám</h1>\n<img src="cica.jpg" alt="Alvó cica">\n<p>Egész nap alszik.</p>',
+          hint: 'Számold meg az idézőjeleket. Párosan kell lenniük.',
+          why: 'Egy le nem zárt idézőjel elnyeli a sor többi részét: a gép azt hiszi, az is a fájlnév.',
+        },
+        {
+          t: 'type', say: 'Írj egy linket: a felirata `Mesék`, és a `mesek.html` oldalra visz.', lang: 'html',
+          start: '', sample: '<a href="mesek.html">Mesék</a>',
+          must: [['<a\\s', 'A link címkéje így kezdődik: <a, utána szóköz.'], ['href="mesek\\.html"', 'Kell a href="mesek.html", idézőjelekkel, ékezet nélkül.'], ['>\\s*Mesék\\s*</a>', 'A címkék között a felirat legyen: Mesék, a végén </a>.']],
+          hint: 'Minta: `<a href="fájlnév">felirat</a>`',
+          why: 'Az internet ilyen sorokból áll össze egy hálóvá. Most te is kötöttél egy csomót.',
+        },
+      ],
+    },
+  ],
+};
