@@ -1,0 +1,175 @@
+export default {
+  id: 'borgyogyaszat',
+  name: 'Bőrgyógyászat',
+  topic: 'CSS: a külső',
+  chapter: 4,
+  intro: 'A csontváz már áll. Most jön a bőr: szín, méret, távolság. Ezt a nyelvet CSS-nek hívják.',
+  job: {
+    text: 'Színt, méretet és térközt állítasz, és észreveszed a hiányzó jelet. Weboldalak karbantartásánál és tesztelésénél sokat ér.',
+    say: 'A bőrnél is a részleteket figyeltem: szín, szél, méret. A CSS-ben ugyanez a dolgom, csak itt én is állíthatok rajtuk.',
+  },
+  patients: [
+    {
+      id: 'lili', name: 'Lili', what: 'lámpa', kind: 'lamp',
+      complaint: 'Azt kérték, legyek sárga. Egyenlőségjellel kérték. Maradtam szürke.',
+      cured: 'Kettőspont, érték, pontosvessző. Ragyogok.',
+      card: {
+        term: 'CSS-szabály', en: 'selector, property, value', de: 'die CSS-Regel',
+        text: 'Kit formázunk (szelektor), mijét (tulajdonság), milyenre (érték). color: a betű színe, background: a háttér.',
+        code: 'p {\n  color: green;\n}',
+      },
+      steps: [
+        { t: 'info', say: 'Egy CSS-szabály: **szelektor** (kit), majd kapcsos zárójelben **tulajdonság** (property: mijét) és **érték** (value: milyenre). Közéjük `:`, a végére `;`.', code: 'p {\n  color: green;\n}', lang: 'css' },
+        {
+          t: 'fill', say: 'Legyen a bekezdés betűje piros (red).', lang: 'css', html: '<p>Lili világít.</p>',
+          code: 'p {\n  color[[:]] red[[;]]\n}', extra: ['=', ','],
+          hint: 'A tulajdonság után kettőspont, a sor végén pontosvessző.',
+          why: 'Ez a két jel a CSS írásjele. Ha elrontod, a gép szó nélkül átugorja a sort.',
+        },
+        {
+          t: 'fill', say: 'Fehér (white) betű sötétkék (navy) alapon. Melyik tulajdonság melyik?', lang: 'css', html: '<p>Éjjeli fény</p>',
+          code: 'p {\n  [[color]]: white;\n  [[background]]: navy;\n}', extra: ['text', 'paint'],
+          hint: 'Az egyik a betű színe, a másik a háttéré. A háttér angolul background (ejtsd: bekgraund).',
+          why: '`color` a betű, `background` a mögötte lévő felület.',
+        },
+        {
+          t: 'order', say: 'Rakd össze a szabályt: a főcím (`h1`) legyen zöld (green).', lang: 'css',
+          lines: ['h1 {', 'color: green;', '}'],
+          extra: ['color = green;', 'h1 ('],
+          hint: 'Kapcsos zárójel nyit, és a deklarációban kettőspont van.',
+          why: 'Szelektor, nyitó zárójel, beállítás, záró zárójel. Minden CSS-szabály ilyen.',
+        },
+        {
+          t: 'tap', say: 'A háttér nem lett sárga (yellow). Melyik sor a hibás? Bökj rá!', lang: 'css',
+          code: 'p {\n  color: black\n  background: yellow;\n}',
+          bug: [1], fix: 'p {\n  color: black;\n  background: yellow;\n}',
+          hint: 'A hiba nem abban a sorban van, amelyik nem működik, hanem eggyel feljebb.',
+          why: 'Pontosvessző nélkül a gép a két sort egynek olvassa, és mindkettőt eldobja.',
+        },
+      ],
+    },
+    {
+      id: 'rudi', name: 'Rudi', what: 'rádió', kind: 'radio',
+      complaint: 'Megírták a stílusomat egy gyönyörű fájlba. Csak nekem nem szóltak róla.',
+      cured: 'Egy link sor, és már hallom is. Vagyis látom.',
+      card: {
+        term: 'stíluslap', en: 'stylesheet', de: 'das Stylesheet',
+        text: 'A szabályok külön .css fájlban laknak. A HTML egy link sorral hívja be. A betűméret egysége a px, vagyis pixel.',
+        code: '<link rel="stylesheet"\n      href="style.css">',
+      },
+      steps: [
+        {
+          t: 'fill', say: 'A `font-size` a betűméret, a `px` (pixel) egy képpont. Legyen 24 képpontos.', lang: 'css', html: '<p>Hangosabban!</p>',
+          code: 'p {\n  [[font-size]]: 24[[px]];\n}', extra: ['size', 'kg'],
+          hint: 'A tulajdonság neve két angol szó kötőjellel: betű és méret.',
+          why: 'A szám és a `px` közé nem kell szóköz. Szám egység nélkül itt nem ér semmit.',
+        },
+        {
+          t: 'order', say: 'Egy blokkban több beállítás is lehet. Előbb a szín, utána a méret.', lang: 'css',
+          lines: ['h2 {', 'color: purple;', 'font-size: 30px;', '}'],
+          extra: ['font size: 30px;'],
+          hint: 'A tulajdonság nevében kötőjel van, nem szóköz.',
+          why: 'A kapcsos zárójelek között annyi sor lehet, amennyit akarsz, mindegyik pontosvesszővel.',
+        },
+        { t: 'info', say: 'A stílus külön fájlban lakik: `style.css`. A HTML ezzel hívja be: `<link>`. A `rel="stylesheet"` azt jelenti: ez stíluslap. A `href` azt, hogy melyik fájl. Záró párja nincs.' },
+        {
+          t: 'fill', say: 'Kösd be a stíluslapot! A fájl neve `style.css`.', lang: 'html',
+          code: '<link rel="stylesheet"\n      [[href]]="[[style.css]]">', extra: ['src', 'style.html'],
+          hint: 'Ugyanaz az attribútum, mint a linknél, és a stílusfájl kiterjesztése.',
+          why: 'Ezentúl egy fájlt írsz át, és minden oldal követi, amelyik behívja.',
+        },
+        {
+          t: 'pick', say: 'A `style.css` kész, de az oldal csupasz. A HTML-ben ez áll: `href="styles.css"`. Mi a baj?',
+          ok: 'Egy felesleges s: ilyen nevű fájl nincs',
+          bad: [
+            ['A CSS-szabályok rosszak', 'Lehet, de a böngésző el sem jut hozzájuk: a fájlt sem találja.'],
+            ['A böngésző nem ismeri a CSS-t', 'Minden böngésző ismeri. Csak a megadott néven nem talál semmit.'],
+          ],
+          hint: 'Olvasd össze a két nevet betűről betűre, mint a Kartonozóban.',
+          why: 'Ha egy stílus egyáltalán nem hat, először a fájlnevet nézd meg.',
+        },
+      ],
+    },
+    {
+      id: 'mikro', name: 'Mikró', what: 'mikrohullámú', kind: 'microwave',
+      complaint: 'A feliratom nekipréselődött a keretnek. Levegőt! Legalább tíz pixelt!',
+      cured: 'Belül párna, körben keret, kívül távolság. Elférek a saját dobozomban.',
+      card: {
+        term: 'dobozmodell', en: 'padding, border, margin', de: 'das Box-Modell',
+        text: 'Minden elem egy doboz. padding: belső térköz, border: keret, margin: külső térköz a szomszédoktól.',
+        code: 'padding: 10px;\nborder: 2px solid black;\nmargin: 20px;',
+      },
+      steps: [
+        { t: 'info', say: 'Minden elem egy **doboz**. Belülről kifelé: tartalom, `padding` (ejtsd: peding) a belső térköz, `border` (bórder) a keret, `margin` (márdzsin) a külső térköz a többi dobozig.' },
+        {
+          t: 'fill', say: 'A szöveg körül legyen hely **a kereten belül**.', lang: 'css', html: '<p>Ding! Kész az étel.</p>',
+          code: 'p {\n  background: orange;\n  [[padding]]: 20px;\n}', extra: ['color', 'font-size'],
+          hint: 'A belső térközt keresed. A háttérszín azt is kitölti.',
+          why: 'A `padding` a dobozon belüli hely, ezért az is narancssárga.',
+        },
+        {
+          t: 'fill', say: 'Adj keretet: 3 képpont vastag, folytonos (solid), fekete (black).', lang: 'css', html: '<p>Keretes üzenet</p>',
+          code: 'p {\n  [[border]]: 3px [[solid]] black;\n}', extra: ['margin', 'strong'],
+          hint: 'Sorrend: vastagság, vonalfajta, szín.',
+          why: 'A vonalfajta nélkül nem látszik keret. A `solid` a sima, folytonos vonal.',
+        },
+        {
+          t: 'pick', say: 'Két keretes doboz összeér. Melyikkel tolod el őket egymástól?',
+          ok: 'margin',
+          bad: [
+            ['padding', 'Az a dobozt belül tágítja. A dobozok nagyobbak lesznek, de továbbra is összeérnek.'],
+            ['border', 'Az maga a keret. Vastagabb lesz, hely nem lesz köztük.'],
+          ],
+          hint: 'A kereten belül vagy kívül kell a hely?',
+          why: '`margin` kívül, `padding` belül. Ezt a kettőt a profik is keverik néha.',
+        },
+        {
+          t: 'tap', say: 'Az egyik sorban elírás van, ezért nincs belső térköz. Bökj rá!', lang: 'css',
+          code: 'p {\n  pading: 10px;\n  margin: 20px;\n}',
+          bug: [1], fix: 'p {\n  padding: 10px;\n  margin: 20px;\n}',
+          hint: 'Hány d betű kell bele?',
+          why: 'A gép az ismeretlen tulajdonságot csendben átugorja. Hibaüzenet nincs, ezért betűzd végig.',
+        },
+      ],
+    },
+    {
+      id: 'venti', name: 'Venti', what: 'ventilátor', kind: 'fan',
+      complaint: 'Egy bekezdést akartak pirosra festeni. Mind a tizenkettő piros lett. Szédülök.',
+      cured: 'Ponttal a CSS-ben, class a HTML-ben. Már csak az piros, amelyik kéri.',
+      card: {
+        term: 'osztály', en: 'class', de: 'die Klasse',
+        text: 'Címke, amit te adsz egyes elemeknek. HTML-ben class="név", CSS-ben pont és név: .név',
+        code: '<p class="important">\n.important {\n  color: red;\n}',
+      },
+      steps: [
+        { t: 'info', say: 'A `p { }` **minden** bekezdést fest. Ha csak egyet akarsz, adj neki **osztályt** (class, ejtsd: klassz): HTML-ben `class="important"` (fontos), CSS-ben ponttal: `.important`.' },
+        {
+          t: 'fill', say: 'Csak a fontos (important) bekezdés legyen piros.', lang: 'css', html: '<p>Reggeli</p>\n<p class="important">Gyógyszer!</p>',
+          code: '[[.important]] {\n  color: red;\n}', extra: ['important', 'p'],
+          hint: 'CSS-ben az osztály neve elé kell egy jel.',
+          why: 'A pont azt jelenti: osztály. Pont nélkül a gép `<important>` nevű címkét keresne.',
+        },
+        {
+          t: 'fill', say: 'Most a HTML oldala: add meg a bekezdésnek a `note` (jegyzet) osztályt.', lang: 'html',
+          code: '<p [[class]]="[[note]]">Vegyél tejet</p>', extra: ['.note', 'href'],
+          hint: 'A pont csak a CSS-fájlban kell.',
+          why: 'HTML-ben `class="note"`, CSS-ben `.note`. Ugyanaz a név, kétféle írással.',
+        },
+        {
+          t: 'tap', say: 'A sárga háttér nem jelenik meg. Melyik sor hibás? Bökj rá!', lang: 'css',
+          code: '<p class="tip">Szellőztess!</p>\n\ntip {\n  background: yellow;\n}',
+          bug: [2], fix: '<p class="tip">Szellőztess!</p>\n\n.tip {\n  background: yellow;\n}',
+          hint: 'Hasonlítsd össze a HTML-sort és a CSS-szelektort. Mi hiányzik?',
+          why: 'Hiányzott a pont. A felső sor HTML, az alsó rész CSS: igazi projektben két külön fájl.',
+        },
+        {
+          t: 'type', say: 'Írj egy bekezdést `done` (kész) osztállyal, ezzel a szöveggel: `Elmosogatva`', lang: 'html',
+          start: '<p></p>', sample: '<p class="done">Elmosogatva</p>',
+          must: [['class="done"', 'A nyitó címkébe kell: class="done", pont nélkül.'], ['<p\\s[^>]*>\\s*Elmosogatva\\s*</p>', 'A <p> és a </p> között ez legyen: Elmosogatva']],
+          hint: 'Az attribútum a nyitó címkébe kerül, a `p` után egy szóközzel.',
+          why: 'Osztályt adtál egy elemnek. A stíluslap innentől név szerint megtalálja.',
+        },
+      ],
+    },
+  ],
+};

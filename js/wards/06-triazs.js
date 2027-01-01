@@ -1,0 +1,197 @@
+export default {
+  id: 'triazs',
+  name: 'Triázs',
+  topic: 'Döntések: if és else',
+  chapter: 6,
+  intro: 'Itt a gépeknek dönteniük kell. Eddig minden sort végrehajtottak, most megtanulnak válogatni.',
+  job: {
+    text: 'Szabályokat írsz le úgy, hogy ne maradjon kivétel: mi történjen, ha igaz, és mi, ha nem. A tesztelők a határeseteket vadásszák.',
+    say: 'Triázsban megtanultam, hogy a kérdések sorrendje számít. A kódban is megnézem, mi történik pont a határon.',
+  },
+  patients: [
+    {
+      id: 'hugo', name: 'Hugó', what: 'hőmérő', kind: 'thermometer',
+      complaint: 'Mindenkinek azt írom ki, hogy láz. A 36,6-osnak is. A várakozó pánikban van.',
+      cured: 'Ha legalább 38, szólok. Különben csendben maradok. Micsoda megkönnyebbülés.',
+      card: {
+        term: 'feltétel', en: 'condition', de: 'die Bedingung',
+        text: 'Kérdés, amire a válasz `true` (igaz) vagy `false` (hamis). Az `if` (ha) ág igaznál fut, az `else` (különben) ág hamisnál.',
+        code: 'if (temp >= 38) {\n} else {\n}',
+      },
+      steps: [
+        { t: 'info', say: '`if` = **ha**, `else` = **különben**. A kerek zárójelben a kérdés, a kapcsos zárójelben a teendő. `>=` = legalább. `temp` = hőmérséklet. (Gyakorlófeladat, nem orvosi szabály.)', code: 'if (temp >= 38) {\n  console.log("Láz");\n} else {\n  console.log("Rendben");\n}' },
+        {
+          t: 'pick', say: 'A gép a kérdésre `true` (igaz) vagy `false` (hamis) választ ad. Mit ír ki?',
+          code: 'console.log(38 >= 38);', ok: 'true', runs: true,
+          bad: [
+            ['false', 'A `>` jelnél ez lenne. A `>=` az egyenlőt is elfogadja.'],
+            ['38 >= 38', 'A gép nem visszamondja a kérdést, hanem megválaszolja.'],
+          ],
+          hint: '`>=`: nagyobb VAGY egyenlő.',
+          why: 'Pont a határon a `>=` még igazat mond.',
+        },
+        {
+          t: 'pick', say: 'Melyik ág fut le?',
+          code: 'let temp = 37;\nif (temp >= 38) {\n  console.log("Láz");\n} else {\n  console.log("Rendben");\n}', ok: 'Rendben', runs: true,
+          bad: [
+            ['Láz', 'A 37 nem éri el a 38-at, így az `if` ágat a gép átugorja.'],
+            ['Láz, aztán Rendben', 'A kettő közül mindig csak az egyik fut le. Ez a lényege.'],
+          ],
+          hint: 'Tedd fel a kérdést hangosan: 37 legalább 38?',
+          why: 'Hamis a feltétel, tehát az `else` ág jön.',
+        },
+        {
+          t: 'order', say: 'Rakd össze Hugó döntését. 39 fokot mért, és a `Láz` szót kell kiírnia.',
+          lines: ['let temp = 39;', 'if (temp >= 38) {', '  console.log("Láz");', '} else {', '  console.log("Rendben");', '}'],
+          out: 'Láz',
+          hint: 'Előbb a doboz, aztán a kérdés. Az `else` mindig az `if` után jön.',
+          why: 'Az `if` és az `else` egy pár: két út, és a gép pontosan az egyiken megy.',
+        },
+        {
+          t: 'type', say: 'Hiányzik a kérdés a zárójelből. Írd be: a hőmérséklet legalább 38?',
+          start: 'let temp = 38;\nif () {\n  console.log("Láz");\n} else {\n  console.log("Rendben");\n}', want: 'Láz',
+          sample: 'let temp = 38;\nif (temp >= 38) {\n  console.log("Láz");\n} else {\n  console.log("Rendben");\n}',
+          must: [['temp\\s*>=\\s*38', 'A zárójelben a `temp` dobozt hasonlítsd a 38-hoz, a `>=` jellel.']],
+          hint: 'Doboz, „legalább” jel, szám.',
+          why: 'Az első saját feltételed, és a határesetre is jól felel.',
+        },
+      ],
+    },
+    {
+      id: 'laco', name: 'Lacó', what: 'közlekedési lámpa', kind: 'traffic',
+      complaint: 'Megkérdezték, piros vagyok-e. Erre pirossá változtam. Kérdezni se lehet tőlem.',
+      cured: 'Három egyenlőségjel: csak megnézem. Egy: átfestem. Már nem keverem.',
+      card: {
+        term: 'összehasonlítás', en: 'comparison', de: 'der Vergleich',
+        text: 'A `===` azt kérdezi: ugyanaz a kettő? Nem változtat semmit. Az egyetlen `=` viszont beletesz a dobozba.',
+        code: 'light = "piros";\nlight === "piros"',
+      },
+      steps: [
+        { t: 'info', say: 'Az egy `=` **betesz**: átírja a dobozt. A három `===` **kérdez**: egyforma a két oldal? `light` = lámpa.', code: 'let light = "piros";\nconsole.log(light === "zöld");' },
+        {
+          t: 'pick', say: 'Mit ír ki a gép?',
+          code: 'let light = "piros";\nconsole.log(light === "zöld");\nconsole.log(light);', ok: 'false\npiros', runs: true,
+          bad: [
+            ['false\nzöld', 'A `===` csak kérdez. A dobozban maradt a piros.'],
+            ['zöld\nzöld', 'Ez az egy `=` viselkedése lenne. Itt három van.'],
+          ],
+          hint: 'Változtat-e bármit a kérdés?',
+          why: 'A kérdésre `false` a válasz, és a doboz érintetlen.',
+        },
+        {
+          t: 'tap', say: 'A lámpa piros, Lacó mégis átenged mindenkit. Melyik sorban van a hiba?',
+          code: 'let light = "piros";\nif (light = "zöld") {\n  console.log("Mehet");\n} else {\n  console.log("Állj");\n}',
+          bug: [1], fix: 'let light = "piros";\nif (light === "zöld") {\n  console.log("Mehet");\n} else {\n  console.log("Állj");\n}', out: 'Állj',
+          hint: 'Keresd meg, hol ír át a gép, pedig kérdeznie kellene.',
+          why: 'Az egy `=` zöldre írta a lámpát, és a gép ezt „igen”-nek vette. Ezt a hibát profik is elkövetik.',
+        },
+        {
+          t: 'fill', say: 'Tedd a lámpát sárgára, aztán kérdezd meg, sárga-e.',
+          code: 'let light [[=]] "sárga";\nif (light [[===]] "sárga") {\n  console.log("Lassíts");\n}', extra: ['==>', '!=='], out: 'Lassíts',
+          hint: 'Az első helyen beteszel, a másodikon kérdezel.',
+          why: 'Betenni: `=`. Kérdezni: `===`. A `!==` ennek a tagadása: nem egyforma.',
+        },
+        {
+          t: 'type', say: 'Egészítsd ki a kérdést: ha a lámpa zöld, írja ki, hogy `Mehet`.',
+          start: 'let light = "zöld";\nif (light) {\n  console.log("Mehet");\n}', want: 'Mehet',
+          sample: 'let light = "zöld";\nif (light === "zöld") {\n  console.log("Mehet");\n}',
+          must: [['light\\s*===\\s*["\'`]zöld', 'A zárójelben hasonlítsd a `light` dobozt a "zöld" szöveghez, három egyenlőségjellel.']],
+          hint: 'A `light` után: három egyenlőségjel, majd a szín idézőjelben.',
+          why: 'Most a gép tényleg a színt nézi, nem csak azt, hogy van-e valami a dobozban.',
+        },
+      ],
+    },
+    {
+      id: 'aranka', name: 'Aranka', what: 'automata ajtó', kind: 'door',
+      complaint: 'Nyitva 8-tól 20-ig. Éjjel háromkor is kinyílok, mert a 3 kisebb, mint 20.',
+      cured: 'Mindkét feltételt megnézem. Éjjel alszom, ahogy egy rendes ajtó.',
+      card: {
+        term: 'és, vagy', en: 'and, or', de: 'und, oder',
+        text: '`&&` (és): mindkét feltételnek igaznak kell lennie. `||` (vagy): elég, ha az egyik igaz.',
+        code: 'hour >= 8 && hour < 20\nhour < 8 || hour >= 20',
+      },
+      steps: [
+        { t: 'info', say: 'Két kérdést össze lehet kötni. `&&` = **és**: mindkettő igaz kell. `||` = **vagy**: elég az egyik. A `<` azt jelenti: kisebb. `hour` = óra.', code: 'if (hour >= 8 && hour < 20) {\n  console.log("Nyitva");\n}' },
+        {
+          t: 'pick', say: 'Pontosan 20 óra van. Mit ír ki Aranka?',
+          code: 'let hour = 20;\nif (hour >= 8 && hour < 20) {\n  console.log("Nyitva");\n} else {\n  console.log("Zárva");\n}', ok: 'Zárva', runs: true,
+          bad: [
+            ['Nyitva', 'A „20-ig” után érthető tipp. De `20 < 20` hamis: a 20 nem kisebb önmagánál.'],
+            ['Nyitva, aztán Zárva', 'Egy `if` és `else` párból mindig csak az egyik ág fut.'],
+          ],
+          hint: 'Nézd külön a két kérdést: 20 legalább 8? 20 kisebb, mint 20?',
+          why: 'A határ a legkedvesebb búvóhelye a bugoknak. Ha 20-kor még nyitva kell lennie: `<=`.',
+        },
+        {
+          t: 'pick', say: 'Hajnali 3 van. Itt `||` áll az `&&` helyén. Mit ír ki a gép?',
+          code: 'let hour = 3;\nif (hour >= 8 || hour < 20) {\n  console.log("Nyitva");\n} else {\n  console.log("Zárva");\n}', ok: 'Nyitva', runs: true,
+          bad: [
+            ['Zárva', 'Ezt szeretnénk. De a `||` beéri egy igazzal, és `3 < 20` igaz.'],
+            ['Hibát jelez', 'A gépnek ez szabályos kérdés. Csak nem azt kérdezi, amit gondoltunk.'],
+          ],
+          hint: '`||`: elég, ha az egyik fél igaz.',
+          why: 'Ezzel a feltétellel az ajtó sosem zár be. Az „és” meg a „vagy” nem cserélhető fel.',
+        },
+        {
+          t: 'fill', say: 'Most fordítva kérdezz: zárva van, ha korán van VAGY már 20 óra elmúlt. 22 órakor vagyunk.',
+          code: 'let hour = 22;\nif (hour < 8 [[||]] hour >= 20) {\n  console.log("Zárva");\n}', extra: ['&&'], out: 'Zárva',
+          hint: 'Lehet egy időpont egyszerre 8 előtt és 20 után?',
+          why: 'Zárva: elég az egyik ok. Nyitva: mindkét feltétel kell.',
+        },
+        {
+          t: 'type', say: 'Nyitva 8-tól, és 20-kor még igen. Egészítsd ki a feltételt a zárással.',
+          start: 'let hour = 20;\nif (hour >= 8) {\n  console.log("Nyitva");\n}', want: 'Nyitva',
+          sample: 'let hour = 20;\nif (hour >= 8 && hour <= 20) {\n  console.log("Nyitva");\n}',
+          must: [['&&\\s*hour\\s*<=\\s*20', 'Kösd hozzá `&&` jellel a második kérdést: az óra legfeljebb 20 (`<=`).']],
+          hint: 'A 8 után: „és” jel, újra az `hour`, majd „kisebb vagy egyenlő” 20.',
+          why: 'Az ajtó most mindkét határt ismeri.',
+        },
+      ],
+    },
+    {
+      id: 'lorinc', name: 'Lőrinc', what: 'lift', kind: 'elevator',
+      complaint: 'A tetőre kértek. Megálltam az elsőn, mert az is feljebb van a földszintnél. Logikus, nem?',
+      cured: 'Előbb a szűkebb kérdést teszem fel. Végre felérek a tetőre.',
+      card: {
+        term: 'különben ha', en: 'else if', de: 'sonst wenn',
+        text: 'Több lehetőség egymás után. A gép fentről kérdez, az első igaz ág fut le, a többit már meg sem nézi.',
+        code: 'if (a) {\n} else if (b) {\n} else {\n}',
+      },
+      steps: [
+        { t: 'info', say: 'Ha kettőnél több út van, jön az `else if` (**különben, ha**). A gép fentről kérdez, és az **első igaz** ágnál megáll. `floor` = emelet.', code: 'if (floor === 0) {\n  console.log("Porta");\n} else if (floor === 1) {\n  console.log("Labor");\n} else {\n  console.log("Osztály");\n}' },
+        {
+          t: 'pick', say: 'A 6. emelet a tető. Mit ír ki a gép ezzel a sorrenddel?',
+          code: 'let floor = 6;\nif (floor >= 1) {\n  console.log("Labor");\n} else if (floor >= 6) {\n  console.log("Tető");\n}', ok: 'Labor', runs: true,
+          bad: [
+            ['Tető', 'Az lenne a jó. De a gép az első kérdésnél igent kap, és a másodikig el sem jut.'],
+            ['Labor, aztán Tető', 'Akkor sem fut két ág, ha mindkét kérdés igaz lenne.'],
+          ],
+          hint: 'Fentről kérdezz. Az első kérdés igaz a 6-ra?',
+          why: 'Az első igaz nyer. Ezért kerül a szűkebb feltétel előre.',
+        },
+        {
+          t: 'tap', say: 'A lift a tetőre tart, de a két kérdés rossz sorrendben van. Bökj mindkét kérdés sorára!',
+          code: 'let floor = 6;\nif (floor >= 1) {\n  console.log("Labor");\n} else if (floor >= 6) {\n  console.log("Tető");\n}',
+          bug: [1, 3], fix: 'let floor = 6;\nif (floor >= 6) {\n  console.log("Tető");\n} else if (floor >= 1) {\n  console.log("Labor");\n}', out: 'Tető',
+          hint: 'A két kérdés sorát keresd, ne a kiírásokat.',
+          why: 'Előbb „legalább 6?”, utána „legalább 1?”. Triázsban is a sürgőssel kezdesz.',
+        },
+        {
+          t: 'cart', say: 'Két folyosó, egy program. A „Ha → fal, akkor ↓” parancs csak akkor lép le, ha jobbra tényleg fal van.',
+          maps: [['#####', '#S..#', '###B#', '#####'], ['######', '#S.B.#', '######']],
+          cmds: ['R', 'D', 'G', 'wR:D'], max: 5, sol: ['R', 'R', 'wR:D', 'G'],
+          hint: 'Két lépés jobbra mindkét helyen jó. Utána jön a feltételes parancs, majd a beadás.',
+          why: 'Az egyik folyosón lement, a másikon nem. Ugyanaz a program, mégis döntött: ez az `if`.',
+        },
+        {
+          t: 'type', say: 'Adj a liftnek egy középső ágat: az 1. emeleten írja ki, hogy `Labor`.',
+          start: 'let floor = 1;\nif (floor === 0) {\n  console.log("Porta");\n\n} else {\n  console.log("Osztály");\n}', want: 'Labor',
+          sample: 'let floor = 1;\nif (floor === 0) {\n  console.log("Porta");\n} else if (floor === 1) {\n  console.log("Labor");\n} else {\n  console.log("Osztály");\n}',
+          must: [['else\\s+if\\s*\\(\\s*floor\\s*===\\s*1', 'Az üres sorba jön: `} else if (floor === 1) {`, alá pedig a kiírás.']],
+          hint: 'Sorban: `}`, `else if`, a kérdés zárójelben, `{`. Alá, új sorba a `console.log`.',
+          why: 'Három út, és a gép pontosan egyet választ.',
+        },
+      ],
+    },
+  ],
+};
