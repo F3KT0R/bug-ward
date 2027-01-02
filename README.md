@@ -6,6 +6,10 @@ It follows the chapters of the second course book ("Az első programod"). One fl
 
 ## Play
 
+**https://f3kt0r.github.io/bug-ward/** works on a phone and on a laptop. Open it once online and it also works offline. To keep it like an app, choose "Add to Home screen" in the browser menu.
+
+### On your own computer
+
 Node.js 24 or newer is needed.
 
 ```
@@ -37,7 +41,7 @@ Clearing the browser's data deletes the progress. The transfer code is also the 
 
 ## Hosting
 
-The game is a folder of static files, so any static host works, GitHub Pages included. Over HTTPS it can also be added to the home screen and played offline. Over plain Wi-Fi (`http://192.168…`) browsers do not allow offline use.
+The game is a folder of static files, so any static host works, GitHub Pages included. Every merge to `main` updates the address above. Over HTTPS it can also be added to the home screen and played offline. Over plain Wi-Fi (`http://192.168…`) browsers do not allow offline use.
 
 ## Tests
 
